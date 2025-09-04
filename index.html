@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Bookmark Divider</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="icon" type="image/svg+xml" 
+    href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><style>line{stroke:%23999;stroke-width:1;stroke-linecap:round;}</style><line x1="8" x2="8" y1="0" y2="16"/></svg>' />
+
+  <style>
+    body {
+      background: #181818;
+      color: #e0e0e0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .wrapper {
+      background: #252525;
+      padding: 25px 35px;
+      border-radius: 8px;
+      box-shadow: 0 0 18px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 12px 0;
+      font-weight: normal;
+      font-size: 1.3em;
+    }
+
+    p {
+      margin: 0 0 18px 0;
+      font-size: 0.95em;
+    }
+
+    a.divider-link {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: #333;
+      border-radius: 6px;
+      margin: 8px;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.7);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    a.divider-link:hover {
+      background: #555;
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h2>Bookmark Divider</h2>
+    <p>Drag the divider into your bookmarks bar:</p>
+    <a class="divider-link" id="vertical"></a>
+  </div>
+</body>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const uuidAvailable = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function";
+
+    function generateKey() {
+      if (uuidAvailable) return crypto.randomUUID();
+      return Date.now().toString(36) + Math.random().toString(36).slice(2);
+    }
+
+    function initDivider(elementId, type) {
+      const el = document.getElementById(elementId);
+
+      function refreshLink() {
+        const key = "divider-" + generateKey();
+        el.setAttribute("href", `?${type}#${key}`);
+        window.location.replace(`#${key}`);
+      }
+
+      refreshLink();
+
+      el.addEventListener("mousedown", e => {
+        if (e.button === 0) refreshLink();
+      });
+    }
+
+    initDivider("vertical", "vertical");
+  });
+</script>
+</html>
